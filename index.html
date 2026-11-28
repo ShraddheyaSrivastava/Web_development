@@ -4,52 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        body{
+            background: black;
+            color:antiquewhite;
+            background-image: url("https://tse3.mm.bing.net/th/id/OIP.U9in46yTQmXX5QecX_Fj3wHaEo?r=0&w=640&h=400&rs=1&pid=ImgDetMain&o=7&rm=3");
+            background-repeat:no-repeat;
+            background-size: cover;
+        }
+        header{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            position:relative;
+            text-align: center;
+            /* background-image: url(""); */
+        }
+        main{
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+        input{
+            border-radius: 20px;
+            border:2px solid antiquewhite;
+        }
+        button{
+            background-color: antiquewhite;
+            color:black;
+        }
+    </style>
 </head>
 <body>
-    <h1>Solar System</h1>
+    <header>
+       <div>
+        <h1>Manage Your Tasks</h1>
+       <p>Stay Organised and productive</p>
+       </div>
+    </header>
     <hr>
-    <h2>Mercury</h2>
-    <p>Mercury is the smallest planet in our solar system and the closest to the Sun.</p>
-    <p>It has a very thin atmosphere and a heavily cratered surface.</p>
-    <p>It is the smallest planet in our solar system.</p>
-    <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:420,cw:1080,ch:1080,q:80,w:1080/QHvQLhnFjrD6RgWgyZSHRn.jpg" alt="Mercury" width="100">
-    <h2>Venus</h2>
-    <p>Venus is the second planet from the Sun and is known for its thick, toxic atmosphere.</p>
-    <p>It has a very thick atmosphere and a heavily cratered surface.</p>
-    <p>It is the hottest planet in our solar system.</p>
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa5P_a3Y9cxt-r2T1D_PAyWIM63GlDJdrtezz-J4z0sYZQdyO9j9iDWznZ&s=10" alt="Venus" width="100">
-    <h2>Earth </h2>
-    <p>Earth is the third planet from the Sun and is the only known celestial body to harbor life.</p>
-    <p>It has a very thick atmosphere and a heavily cratered surface.</p>
-    <p>It is the only planet known to support life.</p>
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT85cM3nFV3h66orZlUPR8mleqQoritCKwMTm1mA7KFW8-MsArsDRCi5cn_&s=10" alt="Earth" width="100">
-    <h2>Mars</h2>
-    <p>Mars is the fourth planet from the Sun and is often called the "Red Planet".</p>
-    <p>It has a very thin atmosphere and a heavily cratered surface.</p>
-    <p>It is the most explored planet in our solar system.</p>
-    <img src="https://cdn.pixabay.com/photo/2011/12/13/14/30/mars-11012_1280.jpg" alt="Mars" width="100">
-    <h2>Jupiter</h2>
-    <p>Jupiter is the largest planet in our solar system and is a gas giant.</p>
-    <p>It has a very thick atmosphere and a heavily cratered surface.</p>
-    <p>It is the largest planet in our solar system.</p>
-    <img src="https://media.istockphoto.com/id/1482783826/photo/artist-view-of-the-jupiter-planet.jpg?s=612x612&w=0&k=20&c=fUUMgfBpMqD3KXOeGIOK_OcnwULLo_zQvNYvuK77tzI=" alt="Jupiter" width="100">
-    <h2>Saturn</h2>
-    <p>Saturn is the sixth planet from the Sun and is known for its prominent ring system.</p>
-    <p>It has a very thick atmosphere and a heavily cratered surface.</p>
-    <p>It is the second-largest planet in our solar system.</p>
-    <img src="https://static.vecteezy.com/system/resources/thumbnails/033/497/874/small/a-picture-of-the-planet-saturn-taken-from-space-generative-ai-free-photo.jpg" alt="Saturn" width="100">
-    <h2>Uranus</h2>
-    <p>Uranus is the seventh planet from the Sun and is known for its unique sideways rotation.</p>
-    <p>It has a very thick atmosphere and a heavily cratered surface.</p>
-    <p>It is the seventh planet from the Sun.</p>
-    <img src="https://thehill.com/wp-content/uploads/sites/2/2023/12/uranus_close_nasa.jpeg?w=900" alt="Uranus" width="100">
-    <h2>Neptune</h2>
-    <p>Neptune is the eighth and farthest planet from the Sun and is known for its strong winds.</p>
-    <p>It has a very thick atmosphere and a heavily cratered surface.</p>
-    <p>It is the farthest planet from the Sun.</p>
-    <img src="https://science.nasa.gov/wp-content/uploads/2023/06/neptune-pia01492-1920x640-2-jpg.webp?w=1536" alt="Neptune" width="100">
-    <hr>
-    <h2><i>Image of Solar System</i></h2>
-    <img src="https://img.magnific.com/free-vector/solar-system-astronomy-banner_1284-14637.jpg?semt=ais_hybrid&w=740&q=80" alt="Solar System" width="300">
+    <main>
+       <div id="inner">
+         <form>
+            <h2>Task Input Section</h2>
+            <input id="task" type="text" placeholder="Enter your task...">
+            <button onclick="add(event)">Add</button>
+        </form>
+        <hr>
+        <div>
+            <h2>Number of Tasks</h3>
+            <p id="num"></p>
+        </div>
+        <hr>
+        <div>
+            <h2>Task List</h2>
+            <ul id="list"></ul>
+        </div>
+       </div>
+    </main>
+    <script>
+        let arr=[];
+        let ul=document.getElementById("list");
+        function add(event){
+            event.preventDefault();
+            let val=document.getElementById("task").value;
+            if(val.trim()===""){
+                return ;
+            }
+            arr.push(val);
+            ul.innerHTML="";
+            for(let i=0;i<arr.length;i++){
+                let li=document.createElement("li");
+                li.innerHTML=arr[i];
+                ul.appendChild(li);
+                document.getElementById("task").value="";
+                li.addEventListener("click",()=>{
+                    // li.style.display="none";
+                    let i=arr.indexOf(li.innerText);
+                    arr.splice(i,1);
+                    li.remove();
+                    document.getElementById("num").innerHTML=arr.length;
+                })
+            }
+            document.getElementById("num").innerHTML=arr.length;
+        }
+    </script>
 </body>
 </html>
